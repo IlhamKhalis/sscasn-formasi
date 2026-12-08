@@ -25,6 +25,10 @@
   .stats{display:flex;gap:18px}
   .stat b{display:block;font-size:18px;line-height:1.1}
   .stat span{font-size:11px;color:#cfe6f2;text-transform:uppercase;letter-spacing:.6px}
+  a.toolkit-link{text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:8px 14px;transition:.15s}
+  a.toolkit-link:hover{background:#fff;border-color:#fff}
+  a.toolkit-link:hover b{color:#0a3d57}
+  a.toolkit-link:hover span{color:#4b7288}
   .wrap{max-width:1400px;margin:0 auto;padding:16px;display:grid;grid-template-columns:310px 1fr;gap:16px;align-items:start}
   aside{
     background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;
@@ -134,6 +138,7 @@
       <div class="stat"><b id="statFormasi">—</b><span>Formasi</span></div>
       <div class="stat"><b id="statLowongan">—</b><span>Lowongan</span></div>
       <div class="stat"><b id="statInstansi">—</b><span>Instansi</span></div>
+      <a class="stat toolkit-link" href="toolkit.html" title="Strategi, checklist dokumen, rencana belajar & tryout SKD"><b>CPNS Toolkit</b><span>Strategi &amp; Tryout →</span></a>
     </div>
   </div>
 </header>
