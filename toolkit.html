@@ -181,7 +181,7 @@
       </label>
     </div>
     <div class="tablewrap">
-      <table>
+      <table style="min-width:780px">
         <thead><tr><th>Formasi</th><th>Instansi</th><th>Kuota</th><th>Lokasi</th><th>Gaji</th><th>Syarat khusus</th><th>Catatan</th></tr></thead>
         <tbody id="shortlistBody"><tr><td colspan="7" class="muted">Memuat…</td></tr></tbody>
       </table>
@@ -757,8 +757,7 @@ function hitung(){
 function catatan(g, p){
   const bits = [];
   if(g.specific > 0 && g.semua > 0) bits.push("Sebagian lokasi khusus jurusan Anda");
-  else if(g.specific > 0) bits.push("Khusus jurusan Anda");
-  else if(g.semua > 0) bits.push("Semua jurusan bisa melamar");
+  else if(g.specific === 0 && g.semua > 0) bits.push("Semua jurusan bisa melamar");
   if(g.locs === 1) bits.push("1 lokasi — pastikan siap ditempatkan");
   else if(g.locs >= 10) bits.push("Sebaran luas");
   return bits.join(". ") || "—";
@@ -793,7 +792,7 @@ function renderTabel(){
       '<td>' + esc(g.instansi) + '</td>' +
       '<td><span class="pill ' + pill + '">' + nf(g.total) + '</span></td>' +
       '<td>' + lok + '</td>' +
-      '<td>' + jt(g.gmin) + '–' + jt(g.gmax) + '</td>' +
+      '<td style="white-space:nowrap">' + jt(g.gmin) + '–' + jt(g.gmax) + '</td>' +
       '<td>' + syaratBadge(g.flags) + '</td>' +
       '<td>' + esc(catatan(g, profilAktif)) + '</td>' +
     '</tr>';
