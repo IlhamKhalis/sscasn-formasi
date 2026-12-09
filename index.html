@@ -101,6 +101,11 @@
   .drawer .dh .sub{font-size:12.5px;color:var(--muted)}
   .drawer .db{overflow:auto;padding:16px 18px 30px;flex:1}
   .drawer .close{border:none;background:#f1f5f9;font-size:18px;line-height:1;padding:6px 10px;border-radius:8px}
+  .drawer .df{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff}
+  .drawer .df .note{margin:0;font-size:11.5px;color:var(--muted);max-width:240px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:11px 16px;border-radius:10px;font-size:13px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:min(560px,92vw);box-shadow:0 10px 30px rgba(15,23,42,.35)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+  .toast a{color:#7dd3fc;font-weight:700}
   .kv{display:grid;grid-template-columns:110px 1fr;gap:7px 12px;font-size:13px;margin-bottom:16px}
   .kv dt{color:var(--muted);font-weight:600}
   .kv dd{margin:0}
@@ -256,7 +261,13 @@
     <button class="close" id="dClose">×</button>
   </div>
   <div class="db" id="dBody"></div>
+  <div class="df">
+    <button class="primary" id="targetBtn">🎯 Jadikan formasi target</button>
+    <span class="note" id="targetHint"></span>
+  </div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <div class="modal" id="profilModal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="profilTitle">
@@ -332,6 +343,7 @@
 
   let rows = [], pairs = [], searchNorm = [];
   let filtered = [], shown = 0;
+  let detailIndex = -1;
   const PAGE = 60;
 
   const norm = s => String(s ?? "").toUpperCase().replace(/[^A-Z0-9 ]/g," ").replace(/\s+/g," ").trim();
@@ -517,6 +529,7 @@
   }
 
   function openDetail(i){
+    detailIndex = i;
     const r = rows[i], p = pairs[i];
     $("dTitle").textContent = r[F.jabatan];
     $("dSub").textContent = r[F.instansi] + " · " + r[F.pengadaan] + " · " + r[F.jenis];
@@ -539,12 +552,53 @@
       (sy.length ? '<ol>'+sy.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>' : '<p style="margin:0;color:var(--muted)">—</p>');
     html += '<div class="note">Data diambil dari API publik portal SSCASN. Selalu verifikasi di sscasn.bkn.go.id sebelum mendaftar.</div>';
     $("dBody").innerHTML = html;
+    updateTargetBtn();
     $("drawer").classList.add("show");
     $("overlay").classList.add("show");
   }
   function closeDetail(){
     $("drawer").classList.remove("show");
     $("overlay").classList.remove("show");
+  }
+
+  /* ---------------- FORMASI TARGET ---------------- */
+  const TKEY = "sscasn-target-v1";
+  function bacaTarget(){
+    try{ return JSON.parse(localStorage.getItem(TKEY) || "null"); }catch(e){ return null; }
+  }
+  function updateTargetBtn(){
+    if(detailIndex < 0) return;
+    const r = rows[detailIndex];
+    const t = bacaTarget();
+    const sama = t && String(t.id) === String(r[F.id]);
+    $("targetBtn").textContent = sama ? "✓ Formasi ini target Anda" : "🎯 Jadikan formasi target";
+    $("targetBtn").disabled = !!sama;
+    $("targetHint").textContent = t
+      ? (sama ? "Buka CPNS Toolkit untuk checklist & status pendaftaran." : "Target saat ini: " + t.jabatan + " – " + t.instansi)
+      : "Formasi target dipakai untuk checklist dokumen otomatis di CPNS Toolkit.";
+  }
+  let toastTimer = null;
+  function toast(html){
+    const el = $("toast");
+    el.innerHTML = html;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>el.classList.remove("show"), 7000);
+  }
+  function simpanTarget(){
+    if(detailIndex < 0) return;
+    const r = rows[detailIndex];
+    const t = {
+      id: r[F.id], instansi: r[F.instansi], jabatan: r[F.jabatan], jenis: r[F.jenis],
+      pengadaan: r[F.pengadaan], lokasi: r[F.lokasi], jumlah: r[F.jumlah],
+      umin: r[F.umin], umax: r[F.umax], gmin: r[F.gmin], gmax: r[F.gmax],
+      pendidikan: pairs[detailIndex].map(x=>x.raw),
+      syarat: r[F.syarat] || [],
+      savedAt: new Date().toISOString(),
+    };
+    try{ localStorage.setItem(TKEY, JSON.stringify(t)); }catch(e){}
+    updateTargetBtn();
+    toast('Formasi target disimpan. <a href="toolkit.html#dokumen">Buka checklist di CPNS Toolkit →</a>');
   }
 
   function exportCSV(){
@@ -572,6 +626,7 @@
   });
   $("overlay").addEventListener("click", closeDetail);
   $("dClose").addEventListener("click", closeDetail);
+  $("targetBtn").addEventListener("click", simpanTarget);
   document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeDetail(); closeProfil(); } });
 
   /* ---------------- PROFIL PENGGUNA ---------------- */

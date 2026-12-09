@@ -88,6 +88,29 @@
   .review .ok{color:var(--ok);font-weight:700}
   .review .no{color:var(--bad);font-weight:700}
   .review .exp{font-size:12.5px;color:#334155;margin-top:5px;background:#f8fafc;border-radius:7px;padding:8px}
+  .optbody{flex:1;min-width:0}
+  .fig{display:flex;align-items:center;justify-content:center}
+  .fig svg{width:84px;height:84px;display:block}
+  .opt .fig svg{width:68px;height:68px}
+  .figrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-start}
+  .figrow svg{width:56px;height:56px}
+  .figrow .qmark{width:56px;height:56px;border:2px dashed #94a3b8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#94a3b8}
+  .secbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .secbar div{flex:1;min-width:110px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:11.5px;background:#f8fafc;color:#475569}
+  .secbar div b{display:block;font-size:12.5px}
+  .secbar div.cur{border-color:var(--brand2);background:#eff8ff;color:var(--brand);box-shadow:0 0 0 2px rgba(18,112,160,.12)}
+  .secbar div.done{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+  .navgrid button.locked{opacity:.35;cursor:not-allowed}
+  .histrow{display:grid;grid-template-columns:96px 1fr 56px;gap:9px;align-items:center;font-size:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .histrow:last-child{border-bottom:none}
+  .histrow .hmode{font-weight:700;color:var(--brand);font-size:11.5px}
+  .histrow .hdate{font-size:10.5px;color:var(--muted)}
+  .hbar{height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+  .hbar > div{height:100%;background:linear-gradient(90deg,#1270a0,#22c55e)}
+  .hbar.low > div{background:linear-gradient(90deg,#f59e0b,#b91c1c)}
+  .histstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+  .histstat div{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11.5px;color:var(--muted)}
+  .histstat b{display:block;font-size:17px;color:var(--ink)}
   a{color:var(--brand2)}
   /* modal profil */
   .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.5)}
@@ -108,6 +131,8 @@
   .chip span{display:inline-block;padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#f8fafc;font-size:11.5px;color:#475569;white-space:nowrap}
   .chip input:checked + span{background:var(--brand2);border-color:var(--brand2);color:#fff;font-weight:600}
   .hint{font-size:11.5px;color:var(--muted);margin:2px 0 10px}
+  .kn input[type=text],.kn input[type=date],.kn select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#f8fafc;font-family:inherit;font-size:13px;outline:none}
+  .kn input:focus,.kn select:focus{border-color:var(--brand2);background:#fff;box-shadow:0 0 0 3px rgba(18,112,160,.12)}
   .flag{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;background:#fef3c7;color:#92400e;white-space:nowrap;margin-right:3px;display:inline-block}
   .flag.ok{background:#dcfce7;color:#166534}
   .foot{text-align:center;color:var(--muted);font-size:11.5px;padding:18px 0}
@@ -206,9 +231,67 @@
 
 <!-- ================= DOKUMEN ================= -->
 <section id="tab-dokumen" hidden>
+  <div class="card" id="targetCard">
+    <div id="targetEmpty">
+      <h2>Formasi target</h2>
+      <p class="muted" style="margin-bottom:0">Belum ada formasi target. Buka <a href="index.html">pencarian formasi</a>, klik salah satu formasi, lalu tekan <b>“Jadikan formasi target”</b>. Checklist khusus akan muncul otomatis di sini.</p>
+    </div>
+    <div id="targetIsi" hidden>
+      <div style="display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start">
+        <div>
+          <h2 id="tJabatan" style="margin-bottom:2px">—</h2>
+          <div class="muted" id="tInstansi" style="font-size:12.5px">—</div>
+          <div class="muted" id="tMeta" style="font-size:12px;margin-top:4px">—</div>
+        </div>
+        <a class="btn" href="index.html" style="text-decoration:none;white-space:nowrap">Ganti target</a>
+      </div>
+      <h3 style="margin-top:16px">Status pendaftaran</h3>
+      <div class="kn">
+        <div class="row2">
+          <div class="field">
+            <label for="stStatus">Status</label>
+            <select id="stStatus">
+              <option value="">— pilih —</option>
+              <option value="belum">Belum mendaftar</option>
+              <option value="submit">Sudah submit</option>
+              <option value="lulus_adm">Lulus administrasi</option>
+              <option value="tidak_lulus_adm">Tidak lulus administrasi</option>
+              <option value="sanggah">Masa sanggah</option>
+              <option value="lulus_skd">Lulus SKD</option>
+              <option value="selesai">Selesai (SKB/akhir)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="stNomor">Nomor pendaftaran</label>
+            <input type="text" id="stNomor" placeholder="dari SSCASN">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="stTanggal">Tanggal submit</label>
+            <input type="date" id="stTanggal">
+          </div>
+          <div class="field">
+            <label for="stCatatan">Catatan</label>
+            <input type="text" id="stCatatan" placeholder="opsional">
+          </div>
+        </div>
+      </div>
+      <div id="statusHint" class="muted" style="font-size:12px"></div>
+    </div>
+  </div>
+
+  <div class="card" id="targetDocsCard" hidden>
+    <h2>Persyaratan khusus formasi target</h2>
+    <p class="muted" style="font-size:12px;margin-bottom:10px">Diambil dari data resmi formasi yang Anda pilih. Centang yang sudah siap.</p>
+    <div class="progress"><div id="tProgBar"></div></div>
+    <div id="tProgText" class="muted" style="font-size:12px;margin-bottom:12px">0 dari 0 persyaratan siap</div>
+    <div id="targetDocs"></div>
+  </div>
+
   <div class="card">
-    <h1>Checklist dokumen</h1>
-    <p class="muted">Centang yang sudah siap. Status tersimpan otomatis di browser ini.</p>
+    <h1>Checklist dokumen umum</h1>
+    <p class="muted">Berlaku untuk hampir semua formasi. Status tersimpan otomatis di browser ini.</p>
     <div class="progress"><div id="progBar"></div></div>
     <div id="progText" class="muted" style="font-size:12px;margin-bottom:12px">0 dari 0 dokumen siap</div>
     <div class="rowbtn" style="justify-content:flex-start">
@@ -307,14 +390,23 @@
 <section id="tab-tryout" hidden>
   <div class="card" id="startScreen">
     <h1>Tryout SKD</h1>
-    <p class="muted">Pilih mode. Skor dihitung sesuai aturan resmi (TWK/TIU benar=5, TKP 1–5), lalu <b>diskala</b> ke maksimum resmi 550 untuk estimasi. Ini bank soal awal — bisa ditambah.</p>
+    <p class="muted">Pilih mode. Skor dihitung sesuai aturan resmi (TWK/TIU benar=5, TKP 1–5), lalu <b>diskala</b> ke maksimum resmi 550 untuk estimasi. <b>Simulasi CAT</b> memakai komposisi asli 110 soal/100 menit dan tidak bisa kembali ke bagian sebelumnya.</p>
     <div class="modegrid" id="modeGrid"></div>
-    <p class="muted" style="margin-top:12px;font-size:11.5px">Catatan: estimasi skala bersifat pendekatan, bukan nilai resmi. Soal figural belum termasuk.</p>
+    <p class="muted" style="margin-top:12px;font-size:11.5px">Catatan: estimasi skala bersifat pendekatan, bukan nilai resmi. Skor asli dihitung BKN dari 110 soal.</p>
+  </div>
+
+  <div class="card" id="historyCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0">Riwayat &amp; analisis kelemahan</h2>
+      <button class="btn" id="clearHist" style="font-size:11.5px;padding:6px 10px">Hapus riwayat</button>
+    </div>
+    <div id="histBody" style="margin-top:10px"><p class="muted" style="font-size:12.5px">Belum ada riwayat. Selesaikan satu tryout untuk melihat tren skor dan subtes terlemah.</p></div>
   </div>
 
   <div class="card" id="quizScreen" hidden>
+    <div class="secbar" id="secBar"></div>
     <div class="qhead">
-      <div><span class="pill" id="qSub">TWK</span> <span class="muted" id="qPos">Soal 1 / 20</span></div>
+      <div><span class="pill" id="qSub">TWK</span> <span class="muted" id="qPos">Soal 1 / 30</span></div>
       <div class="timer" id="timer">00:00</div>
     </div>
     <div class="qtext" id="qText"></div>
@@ -354,6 +446,7 @@ function showTab(t){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 document.querySelectorAll("#nav button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+if(tabs.includes((location.hash || "").replace("#",""))) showTab(location.hash.replace("#",""));
 
 /* ---------------- CHECKLIST ---------------- */
 const DOCS = [
@@ -404,7 +497,116 @@ $("printBtn").addEventListener("click", ()=>window.print());
 $("resetDoc").addEventListener("click", ()=>{ checked={}; try{localStorage.removeItem(KEY);}catch(e){} renderDocs(); });
 renderDocs();
 
+/* ---------------- FORMASI TARGET ---------------- */
+const TKEY = "sscasn-target-v1";
+const STKEY = "sscasn-status-v1";
+const TDKEY = "cpns-targetdocs-v1";
+function bacaJSON(k, def){
+  try{ const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; }catch(e){ return def; }
+}
+function renderTarget(){
+  const t = bacaJSON(TKEY, null);
+  $("targetEmpty").hidden = !!t;
+  $("targetIsi").hidden = !t;
+  $("targetDocsCard").hidden = !t;
+  if(!t) return;
+
+  $("tJabatan").textContent = t.jabatan || "—";
+  $("tInstansi").textContent = t.instansi || "—";
+  const lok = String(t.lokasi || "").split(" | ").join(" › ");
+  $("tMeta").innerHTML = 'Kuota <b>' + (t.jumlah ?? "—") + '</b> · Usia ' +
+    (t.umin ?? "–") + '–' + (t.umax ?? "–") + ' th · <span title="' + esc(lok) + '">' +
+    esc(lok.length > 90 ? lok.slice(0, 90) + "…" : lok) + '</span>';
+
+  const st = bacaJSON(STKEY, {});
+  $("stStatus").value = st.status || "";
+  $("stNomor").value = st.nomor || "";
+  $("stTanggal").value = st.tanggal || "";
+  $("stCatatan").value = st.catatan || "";
+  updateStatusHint();
+
+  const uniq = [...new Set((t.syarat || []).map(s => String(s).trim()).filter(Boolean))];
+  const saved = bacaJSON(TDKEY + ":" + t.id, {});
+  $("targetDocs").innerHTML = uniq.length ? uniq.map((s, i) =>
+    '<div class="checkitem ' + (saved[i] ? "done" : "") + '" data-i="' + i + '">' +
+      '<input type="checkbox" id="td' + i + '" ' + (saved[i] ? "checked" : "") + '>' +
+      '<label for="td' + i + '">' + esc(s) + '</label>' +
+    '</div>').join("")
+    : '<p class="muted">Formasi ini tidak mencantumkan persyaratan tambahan di data resmi.</p>';
+
+  document.querySelectorAll("#targetDocs input").forEach(cb => {
+    cb.addEventListener("change", () => {
+      const i = cb.closest(".checkitem").dataset.i;
+      const cur = bacaJSON(TDKEY + ":" + t.id, {});
+      cur[i] = cb.checked;
+      try{ localStorage.setItem(TDKEY + ":" + t.id, JSON.stringify(cur)); }catch(e){}
+      cb.closest(".checkitem").classList.toggle("done", cb.checked);
+      updateTargetProgress(uniq.length, cur);
+    });
+  });
+  updateTargetProgress(uniq.length, saved);
+}
+function updateTargetProgress(total, saved){
+  const done = Object.values(saved || {}).filter(Boolean).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  $("tProgBar").style.width = pct + "%";
+  $("tProgText").textContent = total
+    ? done + " dari " + total + " persyaratan formasi siap (" + pct + "%)"
+    : "Tidak ada persyaratan tambahan.";
+}
+function updateStatusHint(){
+  const now = Date.now();
+  const dl = new Date("2026-12-21T23:59:59+07:00");
+  const skd = new Date("2027-02-02T00:00:00+07:00");
+  const d1 = Math.max(0, Math.ceil((dl - now) / 86400000));
+  const d2 = Math.max(0, Math.ceil((skd - now) / 86400000));
+  $("statusHint").textContent = d1 > 0
+    ? "Pendaftaran ditutup " + d1 + " hari lagi (21 Des 2026) · SKD mulai " + d2 + " hari lagi."
+    : "Pendaftaran sudah ditutup. Pantau pengumuman hasil administrasi dan jadwal SKD.";
+}
+function simpanStatus(){
+  const st = {
+    status: $("stStatus").value,
+    nomor: $("stNomor").value.trim(),
+    tanggal: $("stTanggal").value,
+    catatan: $("stCatatan").value.trim(),
+  };
+  try{ localStorage.setItem(STKEY, JSON.stringify(st)); }catch(e){}
+  updateStatusHint();
+}
+["stStatus","stNomor","stTanggal","stCatatan"].forEach(id => {
+  $(id).addEventListener(id === "stStatus" || id === "stTanggal" ? "change" : "input", simpanStatus);
+});
+renderTarget();
+
 /* ---------------- BANK SOAL ---------------- */
+/* Gambar figural dibuat sebagai SVG agar tajam di semua layar dan tetap offline. */
+function svgWrap(inner){
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="gambar pola">'+inner+'</svg>';
+}
+function figArrow(deg){
+  return svgWrap('<g transform="rotate('+deg+' 50 50)"><rect x="18" y="42" width="44" height="16" rx="3" fill="#0f172a"/><polygon points="62,29 92,50 62,71" fill="#0f172a"/></g>');
+}
+function figDots(n){
+  const pos=[[50,50],[50,24],[76,50],[50,76],[24,50],[24,24],[76,24],[76,76],[24,76]];
+  let s='<rect x="8" y="8" width="84" height="84" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>';
+  for(let i=0;i<n;i++){ const p=pos[i]||[50,50]; s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#0f172a"/>'; }
+  return svgWrap(s);
+}
+function figNested(outer, inner){
+  const o = outer==="square" ? '<rect x="16" y="16" width="68" height="68" rx="6" fill="none" stroke="#0f172a" stroke-width="5"/>' : '<circle cx="50" cy="50" r="34" fill="none" stroke="#0f172a" stroke-width="5"/>';
+  const i = inner==="square" ? '<rect x="42" y="42" width="16" height="16" fill="#0f172a"/>' : '<circle cx="50" cy="50" r="9" fill="#0f172a"/>';
+  return svgWrap(o+i);
+}
+function figPoly(n, rot){
+  const pts=[], r=34, d=(rot||0)*Math.PI/180;
+  for(let i=0;i<n;i++){ const a=-Math.PI/2 + d + i*2*Math.PI/n; pts.push((50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1)); }
+  return svgWrap('<polygon points="'+pts.join(' ')+'" fill="none" stroke="#0f172a" stroke-width="5"/>');
+}
+function figRow(arr){
+  return '<div class="figrow">'+arr.map(x => typeof x === "string" ? x : svgWrap(x)).join("")+'<div class="qmark">?</div></div>';
+}
+
 const BANK = {
 twk: [
  {q:"Pancasila disahkan sebagai dasar negara oleh PPKI pada tanggal...", o:["17 Agustus 1945","18 Agustus 1945","1 Juni 1945","22 Juni 1945","29 Mei 1945"], a:1, e:"PPKI mengesahkan UUD 1945 dan Pancasila pada 18 Agustus 1945, sehari setelah proklamasi."},
@@ -426,7 +628,17 @@ twk: [
  {q:"Nasionalisme adalah sikap...", o:["Membenci bangsa lain","Cinta tanah air dan bangsa","Mementingkan daerah sendiri","Menolak globalisasi","Mengutamakan kepentingan pribadi"], a:1, e:"Nasionalisme adalah rasa cinta tanah air dan kesetiaan pada bangsa, bukan kebencian terhadap bangsa lain."},
  {q:"Makna Bhinneka Tunggal Ika adalah...", o:["Bersatu dalam kekuasaan","Berbeda-beda tetapi tetap satu","Satu bahasa untuk semua","Semua harus sama","Persatuan hanya untuk satu golongan"], a:1, e:"Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua."},
  {q:"Penggunaan bahasa Indonesia baku paling tepat pada...", o:["Percakapan sehari-hari dengan teman","Pesan singkat pribadi","Dokumen resmi dan forum formal","Caption media sosial","Obrolan grup keluarga"], a:2, e:"Bahasa baku digunakan dalam dokumen resmi, surat dinas, dan forum formal."},
- {q:"Sikap yang mencerminkan sila keempat Pancasila adalah...", o:["Memaksakan pendapat sendiri","Musyawarah untuk mencapai mufakat","Menghindari diskusi","Mengikuti pendapat mayoritas tanpa pertimbangan","Menolak keputusan bersama"], a:1, e:"Sila keempat menekankan musyawarah untuk mencapai mufakat."}
+ {q:"Sikap yang mencerminkan sila keempat Pancasila adalah...", o:["Memaksakan pendapat sendiri","Musyawarah untuk mencapai mufakat","Menghindari diskusi","Mengikuti pendapat mayoritas tanpa pertimbangan","Menolak keputusan bersama"], a:1, e:"Sila keempat menekankan musyawarah untuk mencapai mufakat."},
+ {q:"Pasal 27 ayat (1) UUD 1945 menegaskan bahwa segala warga negara...", o:["Wajib membayar pajak","Bersamaan kedudukannya di dalam hukum dan pemerintahan","Berhak atas pekerjaan yang layak","Wajib mengikuti pendidikan dasar","Berhak memeluk agama"], a:1, e:"Pasal 27 ayat (1): segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan, menjunjung hukum dan pemerintahan itu tanpa kecuali."},
+ {q:"Deklarasi Djuanda tahun 1957 memiliki makna penting bagi NKRI, yaitu...", o:["Menetapkan batas udara negara","Menyatukan wilayah laut dan daratan sebagai negara kepulauan","Membentuk provinsi baru","Menetapkan bahasa negara","Mengganti bentuk negara"], a:1, e:"Deklarasi Djuanda menegaskan konsep negara kepulauan: laut di antara pulau menyatu dengan daratan, bukan pemisah."},
+ {q:"Dalam hierarki peraturan perundang-undangan Indonesia, norma tertinggi adalah...", o:["Undang-Undang","Peraturan Presiden","UUD 1945","Peraturan Pemerintah","Peraturan Daerah"], a:2, e:"UUD 1945 berada di puncak hierarki sesuai UU 12/2011 tentang Pembentukan Peraturan Perundang-undangan."},
+ {q:"Lembaga yang bersama Presiden menetapkan Anggaran Pendapatan dan Belanja Negara adalah...", o:["DPD","BPK","DPR","MA","MPR"], a:2, e:"Pasal 23 ayat (2) UUD 1945: RAPBN diajukan Presiden dan dibahas bersama DPR, yang memberi persetujuan."},
+ {q:"Nilai “Akuntabel” dalam core values ASN BerAKHLAK paling tepat bermakna...", o:["Melaksanakan tugas dengan jujur, bertanggung jawab, cermat, dan berintegritas","Mengutamakan kecepatan tanpa kontrol","Menghindari risiko agar tidak disalahkan","Mengikuti perintah tanpa pertimbangan","Menyelesaikan tugas sesuai keinginan pribadi"], a:0, e:"Akuntabel: melaksanakan tugas dengan jujur, bertanggung jawab, cermat, disiplin, dan berintegritas."},
+ {q:"Contoh pengamalan sila kelima Pancasila dalam kehidupan sehari-hari adalah...", o:["Menolong hanya teman dekat","Membayar pajak tepat waktu dan tidak menyalahgunakan fasilitas umum","Mengutamakan golongan sendiri","Menolak bergotong royong","Mementingkan hak tanpa kewajiban"], a:1, e:"Sila kelima menekankan keadilan sosial: keseimbangan hak dan kewajiban, termasuk taat pajak dan tidak menyalahgunakan fasilitas publik."},
+ {q:"Asas penyerahan kewenangan pemerintahan dari pusat kepada daerah otonom disebut...", o:["Dekonsentrasi","Desentralisasi","Tugas pembantuan","Sentralisasi","Mediasi"], a:1, e:"Desentralisasi adalah penyerahan urusan pemerintahan kepada daerah otonom; dekonsentrasi adalah pelimpahan kepada perangkat pusat di daerah."},
+ {q:"Bhinneka Tunggal Ika dalam kehidupan beragama diwujudkan dengan sikap...", o:["Menilai agama lain lebih rendah","Menghormati perbedaan dan tidak memaksakan keyakinan","Menghindari semua interaksi antaragama","Mengikuti semua ritual agama lain","Menyeragamkan cara beribadah"], a:1, e:"Toleransi berarti menghormati perbedaan keyakinan dan tidak memaksakan agama kepada orang lain."},
+ {q:"Kewajiban warga negara untuk ikut serta dalam upaya pembelaan negara diatur dalam UUD 1945 Pasal...", o:["27 ayat (3)","28 ayat (1)","29 ayat (2)","30 ayat (1)","31 ayat (1)"], a:0, e:"Pasal 27 ayat (3) UUD 1945: setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."},
+ {q:"Pancasila sebagai ideologi terbuka bermakna...", o:["Nilai dasarnya boleh diubah sesuai kepentingan","Nilai dasarnya tetap, tetapi penjabarannya dapat berkembang sesuai zaman","Tidak memiliki nilai dasar","Hanya berlaku pada masa tertentu","Semua tafsir bebas tanpa batas"], a:1, e:"Ideologi terbuka memiliki nilai dasar yang tetap, namun penjabaran operasionalnya dapat berkembang mengikuti kebutuhan zaman."}
 ],
 tiu: [
  {q:"Sinonim dari kata ABSAH adalah...", o:["Batal","Sah","Ragu","Palsu","Sementara"], a:1, e:"Absah berarti sah atau berlaku."},
@@ -448,7 +660,22 @@ tiu: [
  {q:"Peluang muncul angka genap pada satu kali pelemparan dadu adalah...", o:["1/6","1/3","1/2","2/3","5/6"], a:2, e:"Angka genap: 2, 4, 6 → 3 dari 6 = 1/2."},
  {q:"Negasi dari pernyataan “Semua mahasiswa rajin” adalah...", o:["Semua mahasiswa tidak rajin","Ada mahasiswa yang tidak rajin","Tidak ada mahasiswa yang rajin","Sebagian mahasiswa rajin","Semua yang rajin adalah mahasiswa"], a:1, e:"Negasi “semua A adalah B” adalah “ada A yang bukan B”."},
  {q:"Jika hujan maka jalan basah. Ternyata jalan tidak basah. Kesimpulannya...", o:["Hujan","Tidak hujan","Jalan kering","Tidak dapat disimpulkan","Hujan sebentar"], a:1, e:"Modus tollens: p → q, ¬q, maka ¬p (tidak hujan)."},
- {q:"Semua A adalah B. Semua B adalah C. Kesimpulan yang tepat...", o:["Semua A adalah C","Semua C adalah A","Sebagian A bukan C","Tidak ada A yang C","Semua C adalah B"], a:0, e:"Silogisme: jika semua A ⊂ B dan B ⊂ C, maka semua A ⊂ C."}
+ {q:"Semua A adalah B. Semua B adalah C. Kesimpulan yang tepat...", o:["Semua A adalah C","Semua C adalah A","Sebagian A bukan C","Tidak ada A yang C","Semua C adalah B"], a:0, e:"Silogisme: jika semua A ⊂ B dan B ⊂ C, maka semua A ⊂ C."},
+ {q:"Sinonim dari kata KONTRADIKSI adalah...", o:["Persetujuan","Pertentangan","Penjelasan","Penguatan","Perbandingan"], a:1, e:"Kontradiksi berarti pertentangan atau ketidaksesuaian antara dua hal."},
+ {q:"Sinonim dari kata MITIGASI adalah...", o:["Peningkatan","Pengurangan risiko","Pengulangan","Penyebaran","Pengawasan"], a:1, e:"Mitigasi berarti tindakan mengurangi risiko atau dampak buruk."},
+ {q:"Antonim dari kata PROMINEN adalah...", o:["Menonjol","Terkenal","Biasa","Penting","Menarik"], a:2, e:"Prominen berarti menonjol atau terkenal; lawannya adalah biasa atau tidak menonjol."},
+ {q:"GURU : SEKOLAH = ...", o:["Dokter : Rumah sakit","Petani : Pasar","Pilot : Bandara","Penulis : Koran","Nelayan : Kapal"], a:0, e:"Guru bekerja di sekolah; dokter bekerja di rumah sakit."},
+ {q:"Lanjutkan deret: 2, 6, 12, 20, 30, ...", o:["36","40","42","44","46"], a:2, e:"Selisih bertambah 2: 4, 6, 8, 10, 12 → 30 + 12 = 42."},
+ {q:"Lanjutkan deret: 81, 27, 9, 3, ...", o:["0","1","2","3","6"], a:1, e:"Setiap suku dibagi 3: 3 ÷ 3 = 1."},
+ {q:"Harga barang Rp150.000 mendapat diskon 20%. Harga yang dibayar adalah...", o:["Rp110.000","Rp115.000","Rp120.000","Rp125.000","Rp130.000"], a:2, e:"Diskon 20% × 150.000 = 30.000; harga bayar = 150.000 − 30.000 = 120.000."},
+ {q:"6 mesin menyelesaikan pesanan dalam 12 hari. Jika digunakan 8 mesin, waktu yang dibutuhkan adalah...", o:["8 hari","9 hari","10 hari","11 hari","12 hari"], a:1, e:"Perbandingan berbalik nilai: 6×12 = 8×t → t = 72/8 = 9 hari."},
+ {q:"Beberapa A adalah B. Semua B adalah C. Kesimpulan yang tepat...", o:["Semua A adalah C","Beberapa A adalah C","Tidak ada A yang C","Semua C adalah A","Beberapa C bukan B"], a:1, e:"Karena sebagian A termasuk B dan semua B termasuk C, maka sebagian A termasuk C."},
+ {q:"Sebuah dadu dilempar sekali. Peluang muncul angka lebih dari 4 adalah...", o:["1/6","1/3","1/2","2/3","5/6"], a:1, e:"Angka lebih dari 4 adalah 5 dan 6 → 2 dari 6 = 1/3."},
+ {q:"Perhatikan pola gambar. Gambar yang tepat menggantikan tanda tanya adalah...", h:true, q:figRow([figArrow(0),figArrow(90),figArrow(180)]), o:[{svg:figArrow(270)},{svg:figArrow(0)},{svg:figArrow(90)},{svg:figArrow(180)},{svg:figArrow(45)}], a:0, e:"Panah berputar 90° searah jarum jam setiap langkah: kanan → bawah → kiri → atas."},
+ {q:"Perhatikan pola gambar. Gambar yang tepat menggantikan tanda tanya adalah...", h:true, q:figRow([figDots(1),figDots(2),figDots(3),figDots(4)]), o:[{svg:figDots(4)},{svg:figDots(5)},{svg:figDots(6)},{svg:figDots(3)},{svg:figDots(7)}], a:1, e:"Jumlah titik bertambah satu setiap langkah: 1, 2, 3, 4 → 5 titik."},
+ {q:"Perhatikan hubungan gambar. Gambar yang tepat menggantikan tanda tanya adalah...", h:true, q:figRow([figNested("square","circle"),figNested("circle","square"),figNested("square","square")]), o:[{svg:figNested("circle","circle")},{svg:figNested("square","circle")},{svg:figNested("circle","square")},{svg:figNested("square","square")},{svg:figNested("circle","square")}], a:0, e:"Posisi bentuk bertukar: bentuk luar menjadi dalam dan sebaliknya. Kotak berisi kotak → lingkaran berisi lingkaran."},
+ {q:"Perhatikan pola gambar. Gambar yang tepat menggantikan tanda tanya adalah...", h:true, q:figRow([figPoly(3),figPoly(4),figPoly(5)]), o:[{svg:figPoly(4)},{svg:figPoly(5)},{svg:figPoly(6)},{svg:figPoly(7)},{svg:figPoly(8)}], a:2, e:"Jumlah sisi bertambah satu: segitiga (3), segi empat (4), segi lima (5) → segi enam (6)."},
+ {q:"Manakah gambar yang berbeda dari gambar lainnya?", h:true, q:"<p>Perhatikan jumlah sisi setiap bangun.</p>", o:[{svg:figPoly(4,0)},{svg:figPoly(4,20)},{svg:figPoly(5,0)},{svg:figPoly(4,40)},{svg:figPoly(4,10)}], a:2, e:"Semua bangun bersisi empat, kecuali segi lima pada pilihan C."}
 ],
 tkp: [
  {q:"Rekan kerja Anda kesulitan menyelesaikan tugas tepat waktu. Sikap Anda...", o:[{t:"Membantu dengan senang hati setelah menyelesaikan pekerjaan sendiri",s:5},{t:"Membantu jika diminta",s:3},{t:"Menunggu karena bukan tugas saya",s:2},{t:"Melaporkan kekurangan rekan ke atasan",s:1},{t:"Membiarkan agar tidak ikut bertanggung jawab",s:1}], e:"Ideal: inisiatif membantu tanpa mengabaikan tanggung jawab sendiri."},
@@ -470,7 +697,32 @@ tkp: [
  {q:"Anda mendapat tugas yang tidak sesuai jobdesc. Anda...", o:[{t:"Melaksanakan dengan tanggung jawab dan meminta penjelasan",s:5},{t:"Menolak karena bukan tugas saya",s:1},{t:"Mengerjakan setengah hati",s:2},{t:"Meminta rekan mengerjakan",s:2},{t:"Mengeluh ke rekan",s:1}], e:"Ideal: tanggung jawab dan komunikasi."},
  {q:"Anda menemukan cara yang lebih efisien dalam bekerja. Anda...", o:[{t:"Mengusulkan perbaikan dengan data pendukung",s:5},{t:"Menerapkan sendiri tanpa memberi tahu",s:3},{t:"Menyimpan untuk diri sendiri",s:2},{t:"Mengeluh pada cara lama",s:1},{t:"Menunggu perintah",s:2}], e:"Ideal: inisiatif perbaikan yang terukur."},
  {q:"Anda diberi akses data rahasia instansi. Anda...", o:[{t:"Menjaga kerahasiaan sesuai aturan",s:5},{t:"Menggunakan hanya untuk pekerjaan",s:4},{t:"Membicarakannya dengan rekan dekat",s:1},{t:"Menyimpan di perangkat pribadi",s:1},{t:"Membagikan jika diminta atasan tanpa prosedur",s:2}], e:"Ideal: menjaga kerahasiaan dan prosedur."},
- {q:"Anda diminta menyelesaikan pekerjaan orang lain yang mendesak. Anda...", o:[{t:"Membantu setelah memastikan pekerjaan utama aman",s:5},{t:"Membantu dengan senang hati tanpa mempertimbangkan beban",s:3},{t:"Menolak mentah-mentah",s:1},{t:"Mengerjakan pekerjaan sendiri dulu tanpa kabar",s:2},{t:"Menyuruh orang lain",s:1}], e:"Ideal: membantu dengan tetap menjaga tanggung jawab utama."}
+ {q:"Anda diminta menyelesaikan pekerjaan orang lain yang mendesak. Anda...", o:[{t:"Membantu setelah memastikan pekerjaan utama aman",s:5},{t:"Membantu dengan senang hati tanpa mempertimbangkan beban",s:3},{t:"Menolak mentah-mentah",s:1},{t:"Mengerjakan pekerjaan sendiri dulu tanpa kabar",s:2},{t:"Menyuruh orang lain",s:1}], e:"Ideal: membantu dengan tetap menjaga tanggung jawab utama."},
+ {q:"Warga datang ke loket tetapi dokumen persyaratannya belum lengkap. Anda...", o:[{t:"Menjelaskan kekurangan dan membantu menunjukkan cara melengkapinya",s:5},{t:"Menerima berkas lalu meminta warga melengkapi nanti",s:3},{t:"Langsung menolak berkas",s:1},{t:"Menyuruh warga membaca pengumuman sendiri",s:2},{t:"Memproses sebagian agar warga tidak kecewa",s:2}], e:"Ideal: layanan informatif dan solutif, bukan sekadar menolak."},
+ {q:"Antrean layanan panjang sementara rekan Anda akan beristirahat. Anda...", o:[{t:"Melayani lebih dulu sambil mengatur giliran istirahat agar loket tetap buka",s:5},{t:"Meminta warga menunggu sampai rekan kembali",s:2},{t:"Menutup loket sementara",s:1},{t:"Mempercepat layanan tanpa memeriksa berkas",s:2},{t:"Meminta warga datang besok",s:1}], e:"Ideal: menjaga layanan tetap berjalan dan mengatur pembagian tugas."},
+ {q:"Seseorang meminta data pribadi warga yang ada di meja Anda untuk kepentingan pribadi. Anda...", o:[{t:"Menolak dan menjelaskan bahwa data dilindungi aturan",s:5},{t:"Menolak tanpa penjelasan",s:3},{t:"Memberikan sebagian data",s:1},{t:"Memberikan jika orangnya meyakinkan",s:1},{t:"Meminta rekan yang memutuskan",s:2}], e:"Ideal: tolak dan jelaskan perlindungan data pribadi."},
+ {q:"Atasan meminta Anda mempercepat proses di luar prosedur. Anda...", o:[{t:"Menyampaikan risiko dan menawarkan jalur resmi yang lebih cepat",s:5},{t:"Menuruti perintah atasan",s:2},{t:"Menolak mentah-mentah",s:2},{t:"Meminta rekan mengerjakan",s:1},{t:"Diam dan mengerjakan semampunya",s:3}], e:"Ideal: taat prosedur sekaligus mencari solusi."},
+ {q:"Anda menyadari telah salah memasukkan data laporan. Anda...", o:[{t:"Mengakui, memperbaiki, dan melaporkan kepada atasan",s:5},{t:"Memperbaiki sendiri tanpa memberi tahu",s:3},{t:"Menyalahkan sistem",s:1},{t:"Membiarkan karena kesalahannya kecil",s:1},{t:"Menunggu ada yang menemukan",s:2}], e:"Ideal: integritas dan tanggung jawab atas kesalahan."},
+ {q:"Rekan Anda mengeluh sistem lambat di depan warga. Anda...", o:[{t:"Menenangkan warga dan mencarikan solusi sementara",s:5},{t:"Ikut mengeluh tentang sistem",s:1},{t:"Menyuruh warga bersabar tanpa penjelasan",s:2},{t:"Menyalahkan rekan di depan warga",s:1},{t:"Mencatat keluhan dan meneruskan ke bagian terkait",s:4}], e:"Ideal: fokus pada solusi dan kenyamanan penerima layanan."},
+ {q:"Salah satu anggota tim Anda terlihat pasif dalam pekerjaan bersama. Anda...", o:[{t:"Mengajak bicara baik-baik dan membagi peran sesuai kemampuan",s:5},{t:"Melaporkan langsung ke atasan",s:2},{t:"Mengerjakan semua sendiri",s:3},{t:"Membiarkan karena bukan tanggung jawab",s:1},{t:"Menegur di depan tim",s:2}], e:"Ideal: komunikasi personal dan pembagian peran yang jelas."},
+ {q:"Anda baru dipindahkan ke unit kerja yang belum Anda kuasai. Anda...", o:[{t:"Mempelajari SOP dan meminta bimbingan rekan senior",s:5},{t:"Menunggu sampai diajari",s:2},{t:"Mengerjakan berdasarkan kebiasaan lama",s:2},{t:"Menolak tugas yang belum dipahami",s:1},{t:"Mencari contoh pekerjaan lalu meniru",s:3}], e:"Ideal: inisiatif belajar dan terbuka pada bimbingan."},
+ {q:"Media sosial instansi Anda mendapat komentar negatif dari warga. Anda...", o:[{t:"Membalas dengan santun dan menindaklanjuti sesuai kanal resmi",s:5},{t:"Membalas dengan tegas agar tidak dianggap lemah",s:2},{t:"Menghapus komentar",s:1},{t:"Mengabaikan",s:3},{t:"Membagikan ke grup internal untuk mencela",s:1}], e:"Ideal: respons santun dan tindak lanjut resmi."},
+ {q:"Seorang warga memberikan hadiah sebagai ucapan terima kasih atas layanan Anda. Anda...", o:[{t:"Menolak dengan santun dan menjelaskan aturan",s:5},{t:"Menerima karena sebagai ucapan terima kasih",s:1},{t:"Menerima lalu membagikannya",s:1},{t:"Menolak sambil menyinggung",s:2},{t:"Meneruskan keputusan ke atasan",s:4}], e:"Ideal: menjaga integritas tanpa menyakiti perasaan warga."},
+ {q:"Kantor mengadakan kegiatan sosial pada hari libur. Anda...", o:[{t:"Ikut sesuai kemampuan dan kebutuhan kegiatan",s:5},{t:"Tidak ikut karena hari libur",s:2},{t:"Ikut sebentar lalu pulang",s:2},{t:"Menyumbang tanpa hadir",s:3},{t:"Mengajak orang lain ikut",s:4}], e:"Ideal: kontribusi sosial yang realistis dan sukarela."},
+ {q:"Rekan kerja Anda yang berbeda agama merayakan hari besarnya. Anda...", o:[{t:"Menghormati dan menjaga kerukunan tanpa mencampuradukkan ibadah",s:5},{t:"Mengucapkan selamat sebagai bentuk toleransi",s:4},{t:"Menghindari rekan",s:1},{t:"Mempersoalkan perayaannya",s:1},{t:"Diam saja",s:2}], e:"Ideal: toleransi dan kerukunan tanpa mengaburkan keyakinan."},
+ {q:"Anda menemukan SOP kerja yang menurut Anda tidak efisien. Anda...", o:[{t:"Mengusulkan perbaikan dengan data dan uji coba kecil",s:5},{t:"Melanggar SOP karena lebih cepat",s:2},{t:"Mengikuti SOP walau lambat",s:3},{t:"Mengeluh ke rekan",s:1},{t:"Menunggu atasan menyadari",s:2}], e:"Ideal: inisiatif perbaikan yang terukur dan taat prosedur."},
+ {q:"Ada pelatihan online wajib saat beban kerja sedang tinggi. Anda...", o:[{t:"Mengatur waktu agar pekerjaan dan pelatihan selesai",s:5},{t:"Mengikuti sambil mengerjakan pekerjaan lain",s:3},{t:"Meninggalkan pelatihan",s:1},{t:"Menyuruh rekan mengikuti",s:1},{t:"Menunda pekerjaan sampai pelatihan selesai",s:2}], e:"Ideal: manajemen waktu dan komitmen pada pengembangan diri."},
+ {q:"Anda diminta presentasi mendadak dalam rapat pimpinan. Anda...", o:[{t:"Menyusun poin utama dengan cepat dan meminta data pendukung",s:5},{t:"Menolak karena terlalu mendadak",s:1},{t:"Menyampaikan seadanya",s:2},{t:"Meminta rekan menggantikan",s:2},{t:"Menunda presentasi",s:2}], e:"Ideal: sigap, terstruktur, dan mencari dukungan data."},
+ {q:"Informasi yang belum jelas sumbernya tersebar di grup kerja. Anda...", o:[{t:"Memverifikasi ke sumber resmi sebelum menyebarkan",s:5},{t:"Langsung meneruskan ke grup",s:1},{t:"Mengabaikan",s:3},{t:"Menanyakan ke teman lalu percaya",s:2},{t:"Menyebarkan dengan catatan belum jelas",s:2}], e:"Ideal: verifikasi sebelum berbagi informasi."},
+ {q:"Warga penyandang disabilitas datang untuk dilayani. Anda...", o:[{t:"Menanyakan kebutuhan dan membantu sesuai prosedur prioritas",s:5},{t:"Meminta warga menunggu seperti yang lain",s:2},{t:"Mengabaikan karena bukan tugas khusus",s:1},{t:"Meminta keluarga mengurus semuanya",s:2},{t:"Mengarahkan ke loket tanpa penjelasan",s:3}], e:"Ideal: layanan inklusif dan sesuai kebutuhan."},
+ {q:"Mesin antrean di kantor Anda rusak saat jam sibuk. Anda...", o:[{t:"Mengumumkan dan mengatur antrean manual dengan tertib",s:5},{t:"Menutup layanan sampai mesin diperbaiki",s:1},{t:"Membiarkan warga berebut",s:1},{t:"Meminta warga mengantre sendiri tanpa arahan",s:2},{t:"Melaporkan kerusakan dan tetap melayani",s:4}], e:"Ideal: solusi cepat dan pelayanan tetap berjalan."},
+ {q:"Anda mengetahui ada oknum yang memungut biaya tidak resmi. Anda...", o:[{t:"Menolak ikut serta dan melaporkan melalui kanal resmi",s:5},{t:"Mengingatkan secara pribadi saja",s:3},{t:"Diam karena takut",s:1},{t:"Ikut agar tidak dimusuhi",s:1},{t:"Menyebarkan kabar tanpa bukti",s:2}], e:"Ideal: integritas dan pelaporan melalui jalur yang benar."},
+ {q:"Menjelang akhir tahun, target kerja tim Anda belum tercapai. Anda...", o:[{t:"Mengevaluasi kendala dan menyusun prioritas penyelesaian",s:5},{t:"Menyalahkan kondisi",s:1},{t:"Mengerjakan semua sekaligus",s:2},{t:"Meminta tambahan waktu tanpa rencana",s:2},{t:"Melaporkan apa adanya disertai rencana perbaikan",s:4}], e:"Ideal: evaluasi dan rencana perbaikan yang jelas."},
+ {q:"Dua atasan memberi Anda perintah yang saling bertentangan. Anda...", o:[{t:"Mengonfirmasi prioritas kepada keduanya secara terbuka",s:5},{t:"Mengerjakan keduanya hingga kelelahan",s:2},{t:"Memilih yang disukai",s:2},{t:"Diam dan menunda",s:1},{t:"Melaporkan salah satu atasan",s:1}], e:"Ideal: klarifikasi dan komunikasi terbuka."},
+ {q:"Anda mendapat kritik pedas dari rekan dalam rapat. Anda...", o:[{t:"Mendengarkan, mencatat, dan memperbaiki yang relevan",s:5},{t:"Membela diri di depan forum",s:2},{t:"Diam lalu menyimpan kesal",s:2},{t:"Membalas kritik",s:1},{t:"Meminta kritik disampaikan di luar rapat",s:3}], e:"Ideal: terbuka pada masukan dan fokus perbaikan."},
+ {q:"Rekan baru melakukan kesalahan fatal dalam pekerjaan. Anda...", o:[{t:"Membantu memperbaiki dan membimbing agar tidak terulang",s:5},{t:"Melaporkan tanpa membantu",s:2},{t:"Menyalahkan di depan orang lain",s:1},{t:"Memperbaiki sendiri tanpa memberi tahu",s:3},{t:"Membiarkan karena bukan tanggung jawab",s:1}], e:"Ideal: perbaiki kesalahan sekaligus bimbing rekan."},
+ {q:"Kantor meminta Anda bekerja dari rumah karena banjir. Anda...", o:[{t:"Tetap koordinasi, melaporkan kendala, dan menyelesaikan yang bisa dikerjakan",s:5},{t:"Tidak bekerja sampai kantor normal",s:1},{t:"Bekerja tanpa memberi kabar",s:3},{t:"Meminta rekan menggantikan semua tugas",s:2},{t:"Mengabaikan tenggat",s:1}], e:"Ideal: tanggung jawab dan komunikasi saat bekerja jarak jauh."},
+ {q:"Warga belum memahami kebijakan baru yang Anda sampaikan. Anda...", o:[{t:"Menjelaskan dengan bahasa sederhana dan memberi contoh",s:5},{t:"Menyuruh warga membaca sendiri",s:2},{t:"Menjelaskan dengan istilah teknis",s:3},{t:"Mengabaikan pertanyaan",s:1},{t:"Mengarahkan ke rekan lain",s:2}], e:"Ideal: komunikasi efektif dan empatik."}
 ]
 };
 
@@ -481,14 +733,82 @@ const OFFICIAL = {
   tkp:{max:225, pass:166, minutes:45}
 };
 const MODES = [
-  {id:"twk", label:"TWK", desc:"20 soal · 30 menit · target ≥65", subs:["twk"], minutes:30},
-  {id:"tiu", label:"TIU", desc:"20 soal · 35 menit · target ≥80", subs:["tiu"], minutes:35},
-  {id:"tkp", label:"TKP", desc:"20 soal · 35 menit · target ≥166", subs:["tkp"], minutes:35},
-  {id:"full", label:"Campuran", desc:"60 soal · 55 menit · simulasi", subs:["twk","tiu","tkp"], minutes:55}
+  {id:"twk", label:"TWK", desc:"30 soal · 30 menit · target ≥65", plan:[{sub:"twk",n:30}], minutes:30},
+  {id:"tiu", label:"TIU", desc:"35 soal · 35 menit · target ≥80", plan:[{sub:"tiu",n:35}], minutes:35},
+  {id:"tkp", label:"TKP", desc:"45 soal · 35 menit · target ≥166", plan:[{sub:"tkp",n:45}], minutes:35},
+  {id:"full", label:"Campuran (mini)", desc:"60 soal · 55 menit · 20 TWK/TIU/TKP", plan:[{sub:"twk",n:20},{sub:"tiu",n:20},{sub:"tkp",n:20}], minutes:55},
+  {id:"cat", label:"Simulasi CAT penuh", desc:"110 soal · 100 menit · TWK 30, TIU 35, TKP 45 · tidak bisa kembali", plan:[{sub:"twk",n:30},{sub:"tiu",n:35},{sub:"tkp",n:45}], minutes:100, cat:true}
 ];
 
 let state = null, timerId = null;
 function shuffle(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* ---------------- RIWAYAT & ANALISIS ---------------- */
+const HKEY = "cpns-riwayat-v1";
+function bacaRiwayat(){
+  try { const a = JSON.parse(localStorage.getItem(HKEY)); return Array.isArray(a) ? a : []; } catch(e){ return []; }
+}
+function fmtTgl(ts){
+  const d = new Date(ts);
+  return d.toLocaleDateString("id-ID",{day:"2-digit",month:"short"})+" "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+}
+function simpanRiwayat(rec){
+  const a = bacaRiwayat(); a.unshift(rec);
+  try{ localStorage.setItem(HKEY, JSON.stringify(a.slice(0,30))); }catch(e){}
+  renderHistory();
+}
+function renderHistory(){
+  const a = bacaRiwayat();
+  if(!a.length){
+    $("histBody").innerHTML = '<p class="muted" style="font-size:12.5px">Belum ada riwayat. Selesaikan satu tryout untuk melihat tren skor dan subtes terlemah.</p>';
+    return;
+  }
+  const last = a.slice(0,10);
+  const full = last.filter(r => (r.max || 550) === 550);
+  let html = '<div class="histstat">';
+  if(full.length){
+    const avgTotal = Math.round(full.reduce((s,r)=>s+(r.total||0),0)/full.length);
+    html += '<div>Rata-rata total (tryout penuh)<b>'+avgTotal+' / 550</b></div>';
+  } else {
+    const avgPct = Math.round(last.reduce((s,r)=>s+(r.total||0)/(r.max||550),0)/last.length*100);
+    html += '<div>Rata-rata capaian<b>'+avgPct+'%</b></div>';
+  }
+  html += '<div>Tryout tercatat<b>'+a.length+'</b></div>';
+  const gaps = [];
+  for(const sub of ["twk","tiu","tkp"]){
+    const vals = last.map(r => r.subs && r.subs[sub] != null ? r.subs[sub] : null).filter(v => v != null);
+    if(!vals.length) continue;
+    const avg = Math.round(vals.reduce((x,y)=>x+y,0)/vals.length);
+    gaps.push({sub, avg, gap: avg - OFFICIAL[sub].pass});
+  }
+  for(const g of gaps){
+    html += '<div>'+SUBLABEL[g.sub]+' (rata-rata)<b class="'+(g.gap>=0?"pass":"fail")+'">'+g.avg+'</b>min '+OFFICIAL[g.sub].pass+(g.gap>=0?' · +'+g.gap:' · '+g.gap)+'</div>';
+  }
+  html += '</div>';
+  let weakest = null;
+  for(const g of gaps) if(!weakest || g.gap < weakest.gap) weakest = g;
+  if(weakest && weakest.gap < 0){
+    html += '<p style="font-size:12.5px;margin:8px 0">Subtes terlemah: <b>'+SUBLABEL[weakest.sub]+'</b> — rata-rata '+weakest.avg+', kurang '+Math.abs(weakest.gap)+' poin dari ambang batas. Prioritaskan latihan '+SUBLABEL[weakest.sub]+'.</p>';
+  } else if(weakest){
+    html += '<p style="font-size:12.5px;margin:8px 0">Semua subtes rata-rata sudah di atas ambang batas. Pertahankan dan latih kecepatan serta ketelitian.</p>';
+  }
+  html += '<div style="margin-top:6px">';
+  for(const r of a.slice(0,8)){
+    const rmax = r.max || 550, rpass = r.passTotal || 311;
+    const pct = Math.max(0, Math.min(100, (r.total||0)/rmax*100));
+    html += '<div class="histrow"><div><div class="hmode">'+esc(r.label||r.mode||"Tryout")+'</div><div class="hdate">'+fmtTgl(r.t)+'</div></div>'+
+      '<div class="hbar'+((r.total||0) < rpass ? ' low':'')+'"><div style="width:'+pct.toFixed(0)+'%"></div></div>'+
+      '<div style="text-align:right;font-weight:700" class="'+((r.total||0)>=rpass?'pass':'fail')+'">'+(r.total||0)+'</div></div>';
+  }
+  html += '</div><p class="muted" style="font-size:11px;margin-top:8px">Bar merah menandakan total di bawah ambang. Untuk tryout satu subtes, ambang mengikuti subtes tersebut.</p>';
+  $("histBody").innerHTML = html;
+}
+$("clearHist").addEventListener("click", ()=>{
+  if(!confirm("Hapus semua riwayat tryout di browser ini?")) return;
+  try{ localStorage.removeItem(HKEY); }catch(e){}
+  renderHistory();
+});
+renderHistory();
 
 function renderModes(){
   $("modeGrid").innerHTML = MODES.map(m =>
@@ -499,12 +819,13 @@ renderModes();
 
 function startMode(id){
   const m = MODES.find(x=>x.id===id);
-  const qs = [];
-  for(const sub of m.subs){
-    const pool = shuffle(BANK[sub]).slice(0, 20);
-    for(const q of pool) qs.push({sub, q});
+  const qs = [], sections = [];
+  for(const p of m.plan){
+    const pool = shuffle(BANK[p.sub]).slice(0, Math.min(p.n, BANK[p.sub].length));
+    sections.push({sub:p.sub, start:qs.length, end:qs.length+pool.length});
+    for(const q of pool) qs.push({sub:p.sub, q});
   }
-  state = {mode:m, qs, ans:new Array(qs.length).fill(null), idx:0, left:m.minutes*60, done:false};
+  state = {mode:m, qs, sections, ans:new Array(qs.length).fill(null), idx:0, left:m.minutes*60, done:false};
   $("startScreen").hidden = true; $("quizScreen").hidden = false; $("resultScreen").hidden = true;
   renderQ();
   if(timerId) clearInterval(timerId);
@@ -518,33 +839,63 @@ function updateTimer(){
   const mm = String(Math.floor(s/60)).padStart(2,"0"), ss = String(s%60).padStart(2,"0");
   const t = $("timer"); t.textContent = mm+":"+ss; t.classList.toggle("low", s<=300);
 }
+function optInner(o){
+  if(typeof o === "string") return esc(o);
+  if(o.svg) return '<div class="fig">'+o.svg+'</div>';
+  return esc(o.t);
+}
+function optText(o){
+  if(typeof o === "string") return o;
+  if(o.svg) return "(gambar)";
+  return o.t;
+}
+function secOf(i){
+  return state.sections.find(s => i>=s.start && i<s.end) || state.sections[state.sections.length-1];
+}
+function renderSecBar(){
+  if(state.sections.length<2){ $("secBar").innerHTML = ""; return; }
+  const cur = state.sections.indexOf(secOf(state.idx));
+  $("secBar").innerHTML = state.sections.map((s,i)=>
+    '<div class="'+(i===cur?'cur':(i<cur?'done':''))+'"><b>'+SUBLABEL[s.sub]+'</b>soal '+(s.start+1)+'–'+s.end+' · '+(s.end-s.start)+' butir</div>').join("");
+}
 function renderQ(){
   const {qs, idx, ans} = state;
-  const item = qs[idx];
+  const item = qs[idx], sec = secOf(idx);
   $("qSub").textContent = SUBLABEL[item.sub];
-  $("qPos").textContent = "Soal "+(idx+1)+" / "+qs.length;
-  $("qText").textContent = item.q.q;
-  const opts = item.q.o.map((o,i)=>{
-    const txt = (typeof o === "string") ? o : o.t;
-    const sel = ans[idx]===i ? " sel" : "";
-    return '<div class="opt'+sel+'" data-i="'+i+'"><div class="lbl">'+"ABCDE"[i]+'</div><div>'+esc(txt)+'</div></div>';
-  }).join("");
-  $("qOpts").innerHTML = opts;
+  $("qPos").textContent = "Soal "+(idx+1)+" / "+qs.length+" · "+SUBLABEL[item.sub]+" "+(idx-sec.start+1)+"/"+(sec.end-sec.start);
+  $("qText").innerHTML = item.q.h ? item.q.q : esc(item.q.q);
+  $("qOpts").innerHTML = item.q.o.map((o,i)=>
+    '<div class="opt'+(ans[idx]===i?' sel':'')+'" data-i="'+i+'"><div class="lbl">'+"ABCDE"[i]+'</div><div class="optbody">'+optInner(o)+'</div></div>').join("");
   document.querySelectorAll("#qOpts .opt").forEach(el=>{
-    el.addEventListener("click", ()=>{ state.ans[state.idx] = Number(el.dataset.i); renderQ(); renderNav(); });
+    el.addEventListener("click", ()=>{ state.ans[state.idx] = Number(el.dataset.i); renderQ(); });
   });
-  $("prevBtn").disabled = idx===0;
-  $("nextBtn").disabled = idx===qs.length-1;
+  const nextSec = state.sections[state.sections.indexOf(sec)+1];
+  const atEnd = idx===sec.end-1;
+  $("prevBtn").disabled = idx===sec.start;
+  $("nextBtn").textContent = (atEnd && nextSec) ? "Bagian berikutnya →" : "Berikutnya →";
+  $("nextBtn").disabled = atEnd && !nextSec;
+  renderSecBar();
   renderNav();
 }
 function renderNav(){
-  const {qs, idx, ans} = state;
-  $("navGrid").innerHTML = qs.map((_,i)=>
-    '<button class="'+(ans[i]!=null?'ans ':'')+(i===idx?'cur':'')+'" data-i="'+i+'">'+(i+1)+'</button>').join("");
+  const {idx, ans} = state, sec = secOf(idx);
+  let h = "";
+  for(let i=sec.start;i<sec.end;i++){
+    h += '<button class="'+(ans[i]!=null?'ans ':'')+(i===idx?'cur':'')+'" data-i="'+i+'">'+(i+1)+'</button>';
+  }
+  if(sec.start>0) h += '<span class="muted" style="font-size:11px;align-self:center;margin-left:4px">Bagian sebelumnya terkunci</span>';
+  $("navGrid").innerHTML = h;
   document.querySelectorAll("#navGrid button").forEach(b=>b.addEventListener("click", ()=>{ state.idx = Number(b.dataset.i); renderQ(); }));
 }
-$("prevBtn").addEventListener("click", ()=>{ if(state.idx>0){ state.idx--; renderQ(); } });
-$("nextBtn").addEventListener("click", ()=>{ if(state.idx<state.qs.length-1){ state.idx++; renderQ(); } });
+$("prevBtn").addEventListener("click", ()=>{ const sec=secOf(state.idx); if(state.idx>sec.start){ state.idx--; renderQ(); } });
+$("nextBtn").addEventListener("click", ()=>{
+  const sec = secOf(state.idx), i = state.sections.indexOf(sec), nextSec = state.sections[i+1];
+  if(state.idx < sec.end-1){ state.idx++; renderQ(); return; }
+  if(!nextSec) return;
+  const kosong = state.ans.slice(sec.start, sec.end).filter(a=>a===null).length;
+  if(state.mode.cat && kosong>0 && !confirm("Masih ada "+kosong+" soal kosong di bagian "+SUBLABEL[sec.sub]+". Setelah lanjut, bagian ini terkunci. Tetap lanjut?")) return;
+  state.idx = nextSec.start; renderQ();
+});
 $("finishBtn").addEventListener("click", ()=>{
   const belum = state.ans.filter(a=>a===null).length;
   if(belum>0 && !confirm("Masih ada "+belum+" soal belum dijawab. Selesai sekarang?")) return;
@@ -557,6 +908,7 @@ function scoreItem(item, ansIdx){
   return ansIdx === item.q.a ? 5 : 0;
 }
 function finish(){
+  if(!state || state.done) return;
   if(timerId) clearInterval(timerId);
   state.done = true;
   $("quizScreen").hidden = true; $("resultScreen").hidden = false;
@@ -569,20 +921,28 @@ function finish(){
     if(item.sub!=="tkp" && state.ans[i]===item.q.a) bySub[item.sub].benar++;
   });
   let html = '<div class="resultbox">';
-  let totalScaled = 0, allPass = true, any = false;
+  let totalScaled = 0, allPass = true;
+  const scaledBy = {};
   for(const sub of ["twk","tiu","tkp"]){
     const b = bySub[sub];
     if(b.n===0) continue;
-    any = true;
     const scaled = Math.round(b.raw / b.max * OFFICIAL[sub].max);
+    scaledBy[sub] = scaled;
     totalScaled += scaled;
     const pass = scaled >= OFFICIAL[sub].pass;
     if(!pass) allPass = false;
-    html += '<div><span>'+SUBLABEL[sub]+'</span><b class="'+(pass?'pass':'fail')+'">'+scaled+'</b><small class="muted">min '+OFFICIAL[sub].pass+' · '+(sub==='tkp'?('rata2 '+(b.raw/b.n).toFixed(1)+'/5'):(b.benar+' benar'))+'</small></div>';
+    html += '<div><span>'+SUBLABEL[sub]+'</span><b class="'+(pass?'pass':'fail')+'">'+scaled+'</b><small class="muted">min '+OFFICIAL[sub].pass+' · '+(sub==='tkp'?('rata2 '+(b.raw/b.n).toFixed(1)+'/5'):(b.benar+' benar dari '+b.n))+'</small></div>';
   }
   html += '</div>';
   html += '<p style="font-size:13px">Estimasi total: <b>'+totalScaled+' / 550</b> · Status ambang batas: <b class="'+(allPass?'pass':'fail')+'">'+(allPass?'MEMENUHI':'BELUM MEMENUHI')+'</b></p>';
-  html += '<p class="muted" style="font-size:11.5px">Estimasi diskalakan dari jumlah soal latihan. Nilai resmi dihitung dari 110 soal.</p>';
+  const dijawab = state.ans.filter(a=>a!==null).length;
+  html += '<p class="muted" style="font-size:11.5px">Dijawab '+dijawab+' dari '+state.qs.length+' soal · durasi '+state.mode.minutes+' menit. Estimasi diskalakan dari jumlah soal latihan; nilai resmi dihitung dari 110 soal.</p>';
+  if(dijawab>0){
+    html += '<p class="muted" style="font-size:11.5px">Hasil ini otomatis masuk riwayat dan dipakai untuk analisis subtes terlemah di halaman awal.</p>';
+    const maxTotal = Object.keys(scaledBy).reduce((s,k)=>s+OFFICIAL[k].max,0);
+    const passTotal = Object.keys(scaledBy).reduce((s,k)=>s+OFFICIAL[k].pass,0);
+    simpanRiwayat({t:Date.now(), mode:state.mode.id, label:state.mode.label, total:totalScaled, max:maxTotal, passTotal, subs:scaledBy, n:{twk:bySub.twk.n, tiu:bySub.tiu.n, tkp:bySub.tkp.n}});
+  }
   $("resultSummary").innerHTML = html;
 
   // review
@@ -593,18 +953,19 @@ function finish(){
     if(item.sub==="tkp"){
       const sc = ansIdx===null?0:item.q.o[ansIdx].s;
       status = sc>=4 ? '<span class="ok">Baik ('+sc+'/5)</span>' : '<span class="no">Perlu perbaikan ('+sc+'/5)</span>';
-      correctTxt = "";
+      correctTxt = ansIdx===null ? '<div class="muted" style="font-size:12px">Tidak dijawab.</div>' : '<div class="muted" style="font-size:12px">Pilihan Anda: '+esc(optText(item.q.o[ansIdx]))+' ('+sc+'/5)</div>';
     } else {
       const ok = ansIdx===item.q.a;
       status = ok ? '<span class="ok">Benar</span>' : '<span class="no">Salah</span>';
-      correctTxt = '<div class="muted" style="font-size:12px">Jawaban benar: <b>'+"ABCDE"[item.q.a]+'</b>. '+esc(item.q.o[item.q.a])+'</div>';
+      correctTxt = '<div class="muted" style="font-size:12px">Jawaban benar: <b>'+"ABCDE"[item.q.a]+'</b>. '+(item.q.o[item.q.a].svg?''+optInner(item.q.o[item.q.a]):esc(optText(item.q.o[item.q.a])))+'</div>';
     }
-    return '<div class="review"><div class="q">'+(i+1)+'. ['+SUBLABEL[item.sub]+'] '+esc(item.q.q)+'</div>'+status+correctTxt+'<div class="exp">'+esc(item.q.e)+'</div></div>';
+    const qHtml = item.q.h ? item.q.q : esc(item.q.q);
+    return '<div class="review"><div class="q">'+(i+1)+'. ['+SUBLABEL[item.sub]+'] '+qHtml+'</div>'+status+correctTxt+'<div class="exp">'+esc(item.q.e)+'</div></div>';
   }).join("");
   $("reviewList").hidden = true;
   $("reviewBtn").textContent = "Lihat pembahasan";
   $("reviewBtn").onclick = ()=>{ const h = $("reviewList").hidden; $("reviewList").hidden = !h; $("reviewBtn").textContent = h ? "Sembunyikan pembahasan" : "Lihat pembahasan"; };
-  $("againBtn").onclick = ()=>{ $("resultScreen").hidden = true; $("startScreen").hidden = false; };
+  $("againBtn").onclick = ()=>{ $("resultScreen").hidden = true; $("startScreen").hidden = false; renderHistory(); };
 }
 })();
 </script>
